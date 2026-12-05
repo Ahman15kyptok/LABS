@@ -115,7 +115,7 @@
 
 ![Компоненты сервиса проверки, интеграция с тестовым стендом и отправка протокола.](./docs/c4/04-components-worker.png)
 
-[Исходник диаграммы компонентов сервиса проверки](./docs/c4/04-components-worker.drawio)
+[![Компоненты сервиса проверки](https://raw.githubusercontent.com/Ahman15kyptok/LABS/main/Lab%20Work%20№2/src/04-components-worker.png)](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№2/src/04-components-worker.png)
 
 | Компонент | Роль | Технология | Ответственность | Покрываемые FR |
 |---|---|---|---|---|
