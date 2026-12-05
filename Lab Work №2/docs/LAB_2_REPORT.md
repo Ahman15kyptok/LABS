@@ -70,7 +70,7 @@
 
 ![Контейнеры C4. Веб-приложение, сервис проверки и база проектов с сетевыми связями.](./docs/c4/02-containers.png)
 
-[Исходник диаграммы контейнеров](./docs/c4/02-containers.drawio)
+[Исходник диаграммы контейнеров]([./docs/c4/02-containers.drawio](https://raw.githubusercontent.com/Ahman15kyptok/LABS/main/Lab%20Work%20№2/src/01-context.png)](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№2/src/02-context.png))
 
 ### Описание контейнеров
 
