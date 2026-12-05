@@ -70,8 +70,7 @@
 
 ![Контейнеры C4. Веб-приложение, сервис проверки и база проектов с сетевыми связями.](./docs/c4/02-containers.png)
 
-[Исходник диаграммы контейнеров]([./docs/c4/02-containers.drawio](https://raw.githubusercontent.com/Ahman15kyptok/LABS/main/Lab%20Work%20№2/src/01-context.png)](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№2/src/02-context.png))
-
+[![Диаграмма контейнеров](https://raw.githubusercontent.com/Ahman15kyptok/LABS/main/Lab%20Work%20№2/src/02-containers.png)](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№2/src/02-containers.png)
 ### Описание контейнеров
 
 | Контейнер | Тип | Технология | Назначение | Какие FR покрывает |
@@ -94,7 +93,7 @@
 
 ![Компоненты веб-приложения, путь задания к языковой модели и очередь проверок.](./docs/c4/03-components-api.png)
 
-[Исходник диаграммы компонентов веб-приложения](./docs/c4/03-components-api.drawio)
+[![Компоненты веб-приложения](https://raw.githubusercontent.com/Ahman15kyptok/LABS/main/Lab%20Work%20№2/src/03-components-api.png)](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№2/src/03-components-api.png)
 
 | Компонент | Роль | Технология | Ответственность | Покрываемые FR |
 |---|---|---|---|---|
