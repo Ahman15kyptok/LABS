@@ -1,0 +1,108 @@
+@startuml
+title UC-07. Сверить результат с эталоном
+hide footbox
+skinparam DefaultFontName "DejaVu Sans"
+skinparam DefaultFontSize 14
+skinparam sequenceMessageAlign center
+skinparam ParticipantPadding 12
+skinparam BoxPadding 10
+skinparam maxMessageSize 46
+
+actor "Разработчик\nплагинов" as User
+box "Веб-приложение" #EFF6FA
+participant "Веб-\nконтроллер" as Web
+participant "Издатель\nзадания" as Job
+participant "Репозиторий\nпроекта" as Repo
+participant "Служебный\nконтроллер" as Internal
+end box
+database "База проектов\nPostgreSQL" as DB
+box "Сервис проверки" #ECF6F4
+participant "Клиент\nочереди" as Queue
+participant "Обработчик\nзаданий" as Worker
+participant "Сервис проверки\nплагина" as Verify
+participant "Издатель\nпротокола" as Publisher
+participant "Рабочие файлы\nпрогона" as Files
+participant "Сравнение\nс эталоном" as Rule
+end box
+participant "Тестовый стенд\nплатформы" as Stand
+
+== Запрос проверки ==
+User -> Web : POST /checks(plugin_version_id, control_example_id)
+Web -> Job : publish(request)
+Job -> Repo : enqueue(run_id, request)
+Repo -> DB : INSERT verification_run(run_id, plugin_id, example_id)
+DB --> Repo : id / нет строки
+Repo --> Job : true / false
+Job --> Web : CheckView / None
+alt Контрольный пример назначен версии
+    Web --> User : HTTP 202(run_id, queued)
+else Пара отсутствует
+    Web --> User : HTTP 404(detail)
+end
+
+== Фоновый прогон по принятому запросу ==
+Worker -> Worker : run_once()
+Worker -> Queue : claim_next()
+Queue -> Internal : POST /internal/checks/claim()
+Internal -> Repo : claim_next(lease_seconds)
+Repo -> DB : SELECT FOR UPDATE SKIP LOCKED() + UPDATE(attempt_id, lease)
+DB --> Repo : материалы прогона / нет строки
+Repo --> Internal : CheckJob / None
+Internal --> Queue : HTTP 200(CheckJob / null)
+Queue --> Worker : CheckJob / None
+opt Задание получено
+    Worker -> Verify : verify(job)
+    Verify -> Verify : _run(job)
+    Verify -> Files : working_files(job)
+    alt Рабочие файлы подготовлены
+        Files --> Verify : paths(code, journal)
+        Verify -> Stand : HttpPlatform.connect(version, code) / POST /instances(version, source_code)
+        alt Стенд отклонил подключение
+            Stand --> Verify : HTTP 422(detail) → PlatformError
+            note over Verify : Подключение — ошибка\nЗапуск и сравнение — пропущены
+        else Плагин подключён
+            Stand --> Verify : HTTP 200(handle)
+            Verify -> Stand : HttpPlatform.execute(handle, journal) / POST /instances/{handle}/run(events_json)
+            alt Запуск завершился с ошибкой
+                Stand --> Verify : HTTP 422(detail) → PlatformError
+                note over Verify : Запуск — ошибка\nСравнение — пропущено
+            else Плагин вернул таблицу частот
+                Stand --> Verify : HTTP 200(actual)
+            end
+        end
+        Verify -> Files : __exit__(exc_type, exc_value, traceback)
+        Files --> Verify : рабочий каталог удалён
+        opt Запуск выдал таблицу и правило доступно
+            Verify -> Rule : compare(actual, expected)
+            Rule --> Verify : differences
+            alt differences пуст
+                note over Verify : Сравнение — пройдено
+            else Есть расхождения
+                note over Verify : Сравнение — ошибка\nДействие, эталон и факт сохранены
+            end
+        end
+    else Ошибка рабочих файлов
+        Files --> Verify : OSError
+        note over Verify : Подключение — ошибка\nОстальные шаги — пропущены
+    end
+    Verify --> Verify : VerificationProtocol
+    Verify -> Publisher : publish(run_id, submission)
+    Publisher -> Internal : PUT /internal/checks/{run_id}/protocol(submission)
+    Internal -> Repo : save_protocol(run_id, submission)
+    Repo -> DB : UPDATE verification_run(run_id, attempt_id) + INSERT protocol(result)
+    DB --> Repo : сохранено / повтор / конфликт
+    Repo --> Internal : true / false
+    Internal --> Publisher : HTTP 204 / 409
+    Publisher --> Verify : None / HTTPStatusError
+    Verify --> Worker : VerificationProtocol / HTTPStatusError
+end
+Worker --> Worker : результат run_once()
+
+== Чтение статуса и протокола ==
+User -> Web : GET /checks/{run_id}(run_id)
+Web -> Repo : get_check(run_id)
+Repo -> DB : SELECT run LEFT JOIN protocol(run_id)
+DB --> Repo : запись прогона + протокол / нет строки
+Repo --> Web : CheckView / None
+Web --> User : HTTP 200(state, protocol) / 404(detail)
+@enduml

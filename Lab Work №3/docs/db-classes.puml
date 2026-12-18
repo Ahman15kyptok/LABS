@@ -1,0 +1,81 @@
+@startuml
+title База проектов · модель данных UC-07
+skinparam DefaultFontName "DejaVu Sans"
+skinparam DefaultFontSize 15
+skinparam linetype ortho
+hide circle
+
+entity "project" as project {
+  * id : bigint <<PK>>
+  --
+  * name : text
+}
+entity "platform_version" as platform {
+  * id : bigint <<PK>>
+  --
+  * platform : text <<UK A>>
+  * version : text <<UK A>>
+}
+entity "plugin_version" as plugin {
+  * id : bigint <<PK, UK C>>
+  --
+  * project_id : bigint <<FK, UK B, UK C>>
+  * platform_version_id : bigint <<FK>>
+  * revision : integer <<UK B>>
+  * source_code : text
+  * instruction : text
+}
+entity "control_example" as example {
+  * id : bigint <<PK, UK E>>
+  --
+  * project_id : bigint <<FK, UK D, UK E>>
+  * name : text <<UK D>>
+  * events : jsonb
+  * expected : jsonb
+  * comparison_rule : text
+}
+entity "plugin_control_example" as link {
+  * plugin_version_id : bigint <<PK, FK>>
+  * control_example_id : bigint <<PK, FK>>
+  --
+  * project_id : bigint <<FK>>
+}
+entity "verification_run" as run {
+  * id : uuid <<PK, UK F>>
+  --
+  * plugin_version_id : bigint <<FK>>
+  * control_example_id : bigint <<FK>>
+  * requested_at : timestamptz
+  * state : text
+  attempt_id : uuid <<UQ, UK F>>
+  claimed_until : timestamptz
+}
+entity "verification_protocol" as protocol {
+  * run_id : uuid <<PK, FK>>
+  --
+  * attempt_id : uuid <<FK, UQ>>
+  * result : jsonb
+}
+
+project ||--o{ plugin
+project ||--o{ example
+platform ||--o{ plugin
+plugin ||--o{ link
+example ||--o{ link
+link ||--o{ run
+run ||--o| protocol
+
+note right of project
+  Для проекта, готового
+  к проверке, требуется
+  1..* версий плагина.
+end note
+
+legend bottom
+| Маркер | Значение |
+| ● | Поле обязательно (NOT NULL) |
+| PK / FK | Первичный / внешний ключ |
+| UQ | Уникальность одного поля |
+| UK с буквой | Уникальность группы полей с одинаковой буквой |
+endlegend
+@enduml
