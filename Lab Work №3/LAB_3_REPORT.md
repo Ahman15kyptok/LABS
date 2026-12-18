@@ -35,34 +35,33 @@
 
 ![C4 L2. Веб-приложение и сервис проверки выделены оранжевым.](./docs/lab3/c4/02-containers.png)
 
-Схемы взяты из [ЛР №2](https://github.com/Ahman15kyptok/LABS/tree/main/Lab%20Work%20%E2%84%962/src). Обводка воспроизводится [скриптом разметки](./docs/lab3/c4/mark_c4.py).
+Схемы взяты из [ЛР №2](https://github.com/Ahman15kyptok/LABS/tree/main/Lab%20Work%20%E2%84%962/src). Обводка воспроизводится [скриптом разметки](https://github.com/Ahman15kyptok/LABS/tree/main/Lab%20Work%20№3/docs).
 
 ## 2. Диаграммы компонентов
 
 В веб-приложении выделены компоненты постановки, выдачи и чтения результатов прогона. В сервисе проверки отмечены все шесть компонентов, участвующих в обработке задания.
 
-![C4 L3. Компоненты веб-приложения.](./docs/lab3/c4/03-components-api.png)
+![C4 L3. Компоненты веб-приложения.](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/docs/03-components-api.png)
 
-![C4 L3. Компоненты сервиса проверки.](./docs/lab3/c4/04-components-worker.png)
+![C4 L3. Компоненты сервиса проверки.](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/docs/04-components-worker.png)
 
 | № | Компонент | Роль в UC-07 | Требования | Код |
 |---|---|---|---|---|
-| 1 | Веб-контроллер | Принимает запрос проверки и возвращает состояние прогона с протоколом | FR-05–FR-08 | [Маршруты `start_check` и `get_check`](./lab3/api.py) |
-| 2 | Издатель задания проверки | Создаёт идентификатор прогона и передаёт задание в очередь | FR-05–FR-08 | [`CheckJobPublisher`](./lab3/api.py) |
-| 3 | Служебный контроллер | Выдаёт задание на ограниченное время и принимает результат попытки | FR-05–FR-08 | [Маршруты `claim_next` и `submit_protocol`](./lab3/api.py) |
-| 4 | Репозиторий проекта | Записывает задание, выдаёт его одному исполнителю, сохраняет и читает протокол | FR-05–FR-08 | [`ProjectRepository`](./lab3/repository.py) |
-| 5 | Обработчик заданий | Запрашивает доступное задание и запускает проверку | FR-05–FR-08 | [`JobHandler`](./lab3/worker.py) |
-| 6 | Клиент очереди | Получает код, журнал, эталон, правило сравнения и идентификатор попытки | FR-05–FR-08 | [`QueueClient`](./lab3/worker.py) |
-| 7 | Сервис проверки плагина | Выполняет шаги в нужном порядке и формирует протокол. Через HTTP-адаптер вызывает тестовый стенд | FR-05–FR-08 | [`PluginVerificationService`](./lab3/worker.py), [`HttpPlatform`](./lab3/platform.py) |
-| 8 | Рабочие файлы прогона | Создаёт временные копии кода и журнала для одной попытки и удаляет каталог при завершении | FR-05, FR-06 | [`working_files`](./lab3/working_files.py) |
-| 9 | Сравнение с эталоном | Возвращает список действий, по которым фактическая и ожидаемая частоты различаются | FR-07 | [`ExactCounts`](./lab3/comparison.py) |
-| 10 | Издатель протокола | Передаёт служебному API протокол для конкретного прогона и попытки | FR-08 | [`ProtocolPublisher`](./lab3/worker.py) |
+| 1 | Веб-контроллер | Принимает запрос проверки и возвращает состояние прогона с протоколом | FR-05–FR-08 | [Маршруты `start_check` и `get_check`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/api.py) |
+| 2 | Издатель задания проверки | Создаёт идентификатор прогона и передаёт задание в очередь | FR-05–FR-08 | [`CheckJobPublisher`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/api.py) |
+| 3 | Служебный контроллер | Выдаёт задание на ограниченное время и принимает результат попытки | FR-05–FR-08 | [Маршруты `claim_next` и `submit_protocol`]([./lab3/api.py](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/api.py)) |
+| 4 | Репозиторий проекта | Записывает задание, выдаёт его одному исполнителю, сохраняет и читает протокол | FR-05–FR-08 | [`ProjectRepository`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/repository.py) |
+| 6 | Клиент очереди | Получает код, журнал, эталон, правило сравнения и идентификатор попытки | FR-05–FR-08 | [`QueueClient`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/worker.py) |
+| 7 | Сервис проверки плагина | Выполняет шаги в нужном порядке и формирует протокол. Через HTTP-адаптер вызывает тестовый стенд | FR-05–FR-08 | [`PluginVerificationService`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/worker.py), [`HttpPlatform`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/platform.py) |
+| 8 | Рабочие файлы прогона | Создаёт временные копии кода и журнала для одной попытки и удаляет каталог при завершении | FR-05, FR-06 | [`working_files`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/working_files.py) |
+| 9 | Сравнение с эталоном | Возвращает список действий, по которым фактическая и ожидаемая частоты различаются | FR-07 | [`ExactCounts`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/comparison.py) |
+| 10 | Издатель протокола | Передаёт служебному API протокол для конкретного прогона и попытки | FR-08 | [`ProtocolPublisher`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/worker.py) |
 
 ## 3. Диаграмма последовательности
 
-[![Последовательность UC-07 от запроса разработчика до чтения протокола.](./docs/lab3/sequence.png)](./docs/lab3/sequence.svg)
+[![Последовательность UC-07 от запроса разработчика до чтения протокола.](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/docs/sequence.png)]
 
-[Открыть векторную схему](./docs/lab3/sequence.svg) · [Исходник PlantUML](./docs/lab3/sequence.puml)
+[Открыть векторную схему](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/docs/sequence.svg) · [Исходник PlantUML](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/docs/sequence.puml)
 
 Веб-контроллер возвращает HTTP 202 и идентификатор прогона после постановки задания. Затем обработчик получает задание по служебному API, подключает плагин, запускает его и при успешном запуске передаёт результат на сравнение. Ветви `alt` показывают, когда пропускаются последующие шаги и как в протокол попадает расхождение. После сохранения клиент запрашивает состояние по идентификатору прогона и получает HTTP 200 с протоколом для завершённой проверки. Код HTTP описывает результат запроса к API, а статус в протоколе отражает результат проверки плагина.
 
@@ -78,9 +77,9 @@
 
 ## 4. Модель базы данных
 
-![ER-диаграмма PostgreSQL в нотации Crow’s Foot.](./docs/lab3/db-classes.png)
+![ER-диаграмма PostgreSQL в нотации Crow’s Foot.](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/docs/db-classes.png)
 
-[Векторная диаграмма](./docs/lab3/db-classes.svg) · [Исходник PlantUML](./docs/lab3/db-classes.puml) · [Схема PostgreSQL](./lab3/schema.sql)
+[Векторная диаграмма](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/docs/db-classes.svg) · [Исходник PlantUML](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/docs/db-classes.puml) · [Схема PostgreSQL](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/schema.sql)
 
 В семи таблицах хранятся проекты, версии платформы и плагина, контрольные примеры, назначения примеров версиям, прогоны и протоколы. Версии плагина и контрольные примеры образуют связь M:N через `plugin_control_example`. Внешние ключи таблицы назначения связывают только версии и примеры одного проекта, а прогон ссылается на конкретную пару. У прогона есть 0..1 протокол: он появляется после сдачи результата действующей попытки.
 
@@ -98,14 +97,14 @@
 
 | Принцип | Где применён | Фрагмент | Что даёт в сценарии |
 |---|---|---|---|
-| 5.1 KISS | [`count_events.run`](./lab3/plugins/count_events.py) | `dict(Counter(event["activity"] for event in events))` | Одно выражение отражает правило примера. Каждое событие добавляет единицу частоте действия, в том числе при повторе внутри одной заявки. |
-| 5.2 YAGNI | [Сборка демо в `run_demo`](./lab3/demo.py) | `{"exact_counts": ExactCounts()}` | Для согласованного примера достаточно точного сравнения частот. Выбор языка пользовательских правил и настройку допусков можно отложить до появления соответствующего требования. |
-| 5.3 DRY | [`PluginVerificationService.verify`](./lab3/worker.py) | `protocol = self._run(job)`, затем `self.publisher.publish(...)` | Подключение, запуск и сравнение формируют свои статусы. Для всех ветвей используется один участок кода, который передаёт протокол с идентификатором той же попытки. |
-| 5.4 SRP | [`ExactCounts`](./lab3/comparison.py), [`ProjectRepository`](./lab3/repository.py) | `compare(actual, expected)` и `save_protocol(run_id, submission)` | Изменение критерия совпадения затрагивает доменный класс. Изменение способа сохранения протокола затрагивает репозиторий. |
-| 5.5 OCP | [`PluginVerificationService`](./lab3/worker.py), [`ComparisonRule`](./lab3/comparison.py) | `rule = self.rules.get(job.comparison_rule)` | Новое правило для таблицы частот подключается отдельным классом и записью в словаре правил. Алгоритм подключения, запуска и публикации протокола остаётся общим. |
-| 5.6 LSP | [`HttpPlatform`](./lab3/platform.py), [`DemoPlatform`](./lab3/demo_platform.py) | `connect(version, code)` и `execute(handle, journal)` | Оба варианта принимают одинаковые файлы, возвращают идентификатор экземпляра и таблицу частот. Ошибки подключения или запуска представлены `PlatformError`. [Один тест контракта](./tests/test_lab3.py) проверяет обе реализации, включая повторное использование экземпляра. |
-| 5.7 ISP | [`ClaimSource` и `ProtocolSink`](./lab3/worker.py) | `ClaimSource.claim_next()` и `ProtocolSink.publish(run_id, submission)` | Обработчику достаточно операции получения задания, а сервису проверки — операции публикации. Их зависимости соответствуют используемым вызовам. |
-| 5.8 DIP | [Конструктор `PluginVerificationService`](./lab3/worker.py), [граница `Platform`](./lab3/platform.py) | `platform: Platform`, `publisher: ProtocolSink` | Прикладной сервис получает платформу и канал публикации через интерфейсы. Конкретные HTTP-клиенты передаются при сборке, поэтому доменную последовательность шагов можно проверить с другой реализацией стенда. |
+| 5.1 KISS | [`count_events.run`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/plugins/count_events.py) | `dict(Counter(event["activity"] for event in events))` | Одно выражение отражает правило примера. Каждое событие добавляет единицу частоте действия, в том числе при повторе внутри одной заявки. |
+| 5.2 YAGNI | [Сборка демо в `run_demo`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/demo.py) | `{"exact_counts": ExactCounts()}` | Для согласованного примера достаточно точного сравнения частот. Выбор языка пользовательских правил и настройку допусков можно отложить до появления соответствующего требования. |
+| 5.3 DRY | [`PluginVerificationService.verify`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/worker.py) | `protocol = self._run(job)`, затем `self.publisher.publish(...)` | Подключение, запуск и сравнение формируют свои статусы. Для всех ветвей используется один участок кода, который передаёт протокол с идентификатором той же попытки. |
+| 5.4 SRP | [`ExactCounts`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/comparison.py), [`ProjectRepository`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/repository.py) | `compare(actual, expected)` и `save_protocol(run_id, submission)` | Изменение критерия совпадения затрагивает доменный класс. Изменение способа сохранения протокола затрагивает репозиторий. |
+| 5.5 OCP | [`PluginVerificationService`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/worker.py), [`ComparisonRule`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/comparison.py) | `rule = self.rules.get(job.comparison_rule)` | Новое правило для таблицы частот подключается отдельным классом и записью в словаре правил. Алгоритм подключения, запуска и публикации протокола остаётся общим. |
+| 5.6 LSP | [`HttpPlatform`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/platform.py), [`DemoPlatform`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/platform.py) | `connect(version, code)` и `execute(handle, journal)` | Оба варианта принимают одинаковые файлы, возвращают идентификатор экземпляра и таблицу частот. Ошибки подключения или запуска представлены `PlatformError`. [Один тест контракта](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/tests/test_lab3.py) проверяет обе реализации, включая повторное использование экземпляра. |
+| 5.7 ISP | [`ClaimSource` и `ProtocolSink`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/worker.py) | `ClaimSource.claim_next()` и `ProtocolSink.publish(run_id, submission)` | Обработчику достаточно операции получения задания, а сервису проверки — операции публикации. Их зависимости соответствуют используемым вызовам. |
+| 5.8 DIP | [Конструктор `PluginVerificationService`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/worker.py), [граница `Platform`](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/platform.py) | `platform: Platform`, `publisher: ProtocolSink` | Прикладной сервис получает платформу и канал публикации через интерфейсы. Конкретные HTTP-клиенты передаются при сборке, поэтому доменную последовательность шагов можно проверить с другой реализацией стенда. |
 
 ## 6. Дополнительные принципы разработки
 
@@ -118,7 +117,7 @@
 
 ## 7. Запуск и результаты проверки
 
-[Команды запуска](./LAB_3_RUN.md) · [Фактический вывод демонстрации и тестов](./docs/lab3/verification.txt)
+[Команды запуска](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/src/LAB_3_RUN.md) · [Фактический вывод демонстрации и тестов](https://github.com/Ahman15kyptok/LABS/blob/main/Lab%20Work%20№3/docs/verification.txt)
 
 Для учебного среза выбран тестовый стенд `lab-1` с зарегистрированными примерами плагинов. Приложение и стенд обрабатывают HTTP-запросы через FastAPI в демонстрационном запуске, а репозиторий сохраняет данные в PostgreSQL. Журнал и эталон взяты из ЛР №1, исходники плагинов подготовлены для этой проверки. Пример начинается с уже подготовленного кода и согласованного контрольного набора.
 
